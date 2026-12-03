@@ -35,7 +35,7 @@ export function OOR2() {
   
     // Usar toast.promise para mostrar mensajes de carga y resultados de la promesa
     toast.promise(
-      axios.post(`${import.meta.env.VITE_API_URL}/api/uploadoor/`, formData, {
+      axios.post(`${import.meta.env.VITE_API_URL}/api/uploadoor2/`, formData, {
           headers: {
             'Content-Type': 'multipart/form-data', 
           },

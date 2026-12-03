@@ -1,4 +1,5 @@
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException # pyright: ignore[reportMissingImports]
+from Backend.scripts import OOR2
 from scripts.Adyen import Adyen
 from scripts.Canada import Canada
 from scripts.Shopify import Shopify
@@ -128,3 +129,10 @@ async def procesar(
     file2: UploadFile = File(...)
 ):
     return await OOR(file, file2)
+
+@router.post("/uploadoor2")
+async def procesar(
+    file: UploadFile = File(...),
+    file2: UploadFile = File(...)
+):
+    return await OOR2(file, file2)
