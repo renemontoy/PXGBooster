@@ -49,7 +49,7 @@ export function OOR2() {
         }
     ).then((response) => {
           // Verificar si la cabecera 'content-disposition' está presente
-          let filename = 'OOR_Validation.xlsx'; // Nombre por defecto
+          let filename = 'OOR2_Validation.xlsx'; // Nombre por defecto
 
         // Crear un enlace de descarga para el archivo recibido
         const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -83,7 +83,7 @@ export function OOR2() {
   return (
     <div style={{marginTop:20, marginLeft:30}}>
       <Toaster />
-      <p className='title' style={{marginBottom:10}}>OOR Validation</p>
+      <p className='title' style={{marginBottom:10}}>OOR2 Validation</p>
        <p style={{fontSize:18, fontWeight:'bold'}}>Instructions:</p>
       <p style={{fontSize:16}}>-Select OOR file</p>
       <p style={{fontSize:16}}>-Select Open ordders tableu file</p>

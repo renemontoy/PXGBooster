@@ -300,7 +300,7 @@ async def OOR2(
         return StreamingResponse(
             output,
             media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            headers={'Content-Disposition': 'attachment; filename="OOR_Validation.xlsx"'},
+            headers={'Content-Disposition': 'attachment; filename="OOR2_Validation.xlsx"'},
         )
     except HTTPException:
         raise
@@ -311,5 +311,5 @@ async def OOR2(
     except (BadZipFile, InvalidFileException) as exc:
         raise HTTPException(400, detail='El archivo OOR no es un Excel válido.') from exc
     except Exception as exc:
-        logger.exception('Error al generar OOR_Validation.xlsx')
+        logger.exception('Error al generar OOR2_Validation.xlsx')
         raise HTTPException(500, detail='Error interno al generar el reporte OOR.') from exc
