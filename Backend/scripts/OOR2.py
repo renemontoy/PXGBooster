@@ -282,7 +282,7 @@ def build_report(oor_bytes, acumatica_bytes):
     return output
 
 
-async def OOR(
+async def OOR2(
     file: UploadFile = File(...),       # OOR (Excel)
     file2: UploadFile = File(...),      # Acumatica (UTF-16, tabulaciones)
 ):

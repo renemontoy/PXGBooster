@@ -1,5 +1,4 @@
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException # pyright: ignore[reportMissingImports]
-from Backend.scripts import OOR2
 from scripts.Adyen import Adyen
 from scripts.Canada import Canada
 from scripts.Shopify import Shopify
