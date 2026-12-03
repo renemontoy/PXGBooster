@@ -15,7 +15,7 @@ import { Brett } from "./pages/Brett";
 import { ValidationReceipt } from "./pages/Receipt";
 import { ValidationReceiptprevia } from "./pages/Receipt2";
 import { OOR } from "./pages/OOR";
-
+import { OOR2 } from "./pages/OOR2";
 function App() {
   return (
     <BrowserRouter>
@@ -40,6 +40,7 @@ function App() {
           <Route path="ValidationReceiptprevia" element={<ValidationReceiptprevia />} />  
           <Route path="UnifyExcel" element={<Brett />} />  
           <Route path="OOR" element={<OOR />} /> 
+          <Route path="OOR2" element={<OOR2 />} />
         </Route>
       </Routes>
     </BrowserRouter>

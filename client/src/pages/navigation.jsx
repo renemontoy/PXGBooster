@@ -75,6 +75,11 @@ export function PXG() {
       title: "OOR",
       imageUrl: "/images/PXG7.jpg",
       route: "/OOR"
+    },
+    {
+      title: "OOR2",
+      imageUrl: "/images/PXG7.jpg",
+      route: "/OOR2"
     }
 
   ];
