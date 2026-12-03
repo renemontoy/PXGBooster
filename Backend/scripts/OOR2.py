@@ -176,12 +176,26 @@ def build_report(oor_bytes, acumatica_bytes):
         & line_counts['Acumatica Lines'].ne(line_counts['OOR Lines'])
     ]
 
-    # Claves repetidas: posibles splits del OOR o duplicados de Acumatica.
-    # Aislar solo las claves ambiguas, no toda la orden.
-    ac_dupes = ac_valid.loc[ac_valid.duplicated(KEYS, keep=False), KEYS].drop_duplicates()
-    oor_dupes = oor_valid.loc[oor_valid.duplicated(KEYS, keep=False), KEYS].drop_duplicates()
-    ambiguous_keys = pd.concat([ac_dupes, oor_dupes]).drop_duplicates()
+    # Regla de negocio: PO Number + Line Number debe ser único.
+    # Los splits legítimos tienen números de línea diferentes.
+    # Registrar todas las filas realmente duplicadas, incluso idénticas.
+    def duplicate_lines(df, source):
+        duplicated = df.loc[df.duplicated(KEYS, keep=False)].copy()
+        duplicated['Source'] = source
+        duplicated['Occurrences'] = duplicated.groupby(KEYS)['Source Row'].transform('size')
+        duplicated['Error'] = 'Repeated line number within the same PO'
+        return duplicated
 
+    ac_dupes = duplicate_lines(ac_valid, 'Acumatica')
+    oor_dupes = duplicate_lines(oor_valid, 'OOR')
+    duplicate_line_numbers = pd.concat([oor_dupes, ac_dupes], ignore_index=True)
+    duplicate_line_numbers = duplicate_line_numbers.sort_values(
+        ['Source'] + KEYS + ['Source Row']
+    )
+    ambiguous_keys = duplicate_line_numbers[KEYS].drop_duplicates()
+
+    # Excluir la clave inválida en ambas fuentes para evitar comparaciones
+    # arbitrarias o falsas líneas faltantes. Las demás líneas se comparan.
     def isolate(df, source):
         marked = df.merge(ambiguous_keys.assign(Ambiguous=True), on=KEYS, how='left', validate='many_to_one')
         ambiguous = marked['Ambiguous'].notna()
@@ -191,9 +205,8 @@ def build_report(oor_bytes, acumatica_bytes):
 
     ac_unique, ac_ambiguous = isolate(ac_valid, 'Acumatica')
     oor_unique, oor_ambiguous = isolate(oor_valid, 'OOR')
-    split_lines = pd.concat([ac_ambiguous, oor_ambiguous], ignore_index=True)
-    if not split_lines.empty:
-        split_lines = split_lines.sort_values(KEYS + ['Source', 'Source Row'])
+    blocked_lines = pd.concat([ac_ambiguous, oor_ambiguous], ignore_index=True)
+    blocked_lines = blocked_lines.sort_values(KEYS + ['Source', 'Source Row'])
 
     compared = ac_unique.merge(
         oor_unique, on=KEYS, how='outer', suffixes=('_acumatica', '_OOR'),
@@ -219,7 +232,8 @@ def build_report(oor_bytes, acumatica_bytes):
         'Missing_Lines_Acumatica': missing_lines_ac,
         'Missing_Lines_OOR': missing_lines_oor,
         'Line_Count_Differences': line_counts,
-        'Split_Lines': split_lines,
+        'Duplicate_Line_Numbers': duplicate_line_numbers,
+        'Blocked_Lines': blocked_lines,
         'Uncertain_Lines': uncertain,
     }
 
@@ -246,6 +260,8 @@ def build_report(oor_bytes, acumatica_bytes):
         {'Metric': 'Matched unique lines', 'Value': len(matched)},
         {'Metric': 'OOR shipment date header', 'Value': str(date_column)},
         {'Metric': 'OOR shipment date selection', 'Value': 'By name' if date_column == 'Shipped Date' else 'Column 14 - verify header'},
+        {'Metric': 'Duplicate keys OOR', 'Value': len(oor_dupes[KEYS].drop_duplicates())},
+        {'Metric': 'Duplicate keys Acumatica', 'Value': len(ac_dupes[KEYS].drop_duplicates())},
         {'Metric': 'Ambiguous keys', 'Value': len(ambiguous_keys)},
         *[{'Metric': name, 'Value': len(df)} for name, df in sheets.items()],
     ])
