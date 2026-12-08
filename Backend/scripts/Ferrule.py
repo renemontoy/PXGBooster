@@ -19,7 +19,7 @@ async def Ferrule(
         df3 = df.copy()
         df4 = df.copy()
         df5 = df.copy()
-        ctr = 0
+        ctr = 1
 
 
 
@@ -29,36 +29,36 @@ async def Ferrule(
         #df.loc[df['Inventory Identifier'] == 'S-ACCR-ISTL-GRN-125-X-W', ['Inventory Identifier']] = ['S-ACCR-ISTL-GRN-125-X-9W']
         
         #Cabezalez de china
-        df.loc[df['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
+        #df.loc[df['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
         df.loc[df['Inventory Identifier'] == 'WR-PXG8-CHR-50-10S', ['Inventory Identifier']] = ['WR-PXG8-CHR-50-10S-V']
         
-        df2.loc[df2['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
+        #df2.loc[df2['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
         df2.loc[df2['Inventory Identifier'] == 'WR-PXG8-CHR-50-10S', ['Inventory Identifier']] = ['WR-PXG8-CHR-50-10S-V']
 
-        df3.loc[df3['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
+        #df3.loc[df3['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
         df3.loc[df3['Inventory Identifier'] == 'WR-PXG8-CHR-50-10S', ['Inventory Identifier']] = ['WR-PXG8-CHR-50-10S-V']
-
-        df4.loc[df4['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
+    
+        #df4.loc[df4['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
         df4.loc[df4['Inventory Identifier'] == 'WR-PXG8-CHR-50-10S', ['Inventory Identifier']] = ['WR-PXG8-CHR-50-10S-V']
 
-        df5.loc[df5['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
+        #df5.loc[df5['Inventory Identifier'] == 'WR-PXG7-BLK-60-10S', ['Inventory Identifier']] = ['WR-PXG7-BLK-60-10S-V']
         df5.loc[df5['Inventory Identifier'] == 'WR-PXG8-CHR-50-10S', ['Inventory Identifier']] = ['WR-PXG8-CHR-50-10S-V']
         
         #df.loc[df['Inventory Identifier'] == 'A-SHAFT-ADAPTER-HYB', ['Inventory Identifier']] = ['A-SHAFT-ADPTR-HYBLH']
 
-        df.loc[df['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
+        #df.loc[df['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
         df.loc[df['Finished Good Name'] == 'WR-PXG8-CHR-50-10S-FG', ['Finished Good Name']] = ['WR-PXG8-CHR-50-10S-V-FG']
 
-        df2.loc[df2['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
+        #df2.loc[df2['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
         df2.loc[df2['Finished Good Name'] == 'WR-PXG8-CHR-50-10S-FG', ['Finished Good Name']] = ['WR-PXG8-CHR-50-10S-V-FG']
 
-        df3.loc[df3['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
+        #df3.loc[df3['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
         df3.loc[df3['Finished Good Name'] == 'WR-PXG8-CHR-50-10S-FG', ['Finished Good Name']] = ['WR-PXG8-CHR-50-10S-V-FG']
 
-        df4.loc[df4['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
+        #df4.loc[df4['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
         df4.loc[df4['Finished Good Name'] == 'WR-PXG8-CHR-50-10S-FG', ['Finished Good Name']] = ['WR-PXG8-CHR-50-10S-V-FG']
 
-        df5.loc[df5['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
+        #df5.loc[df5['Finished Good Name'] == 'WR-PXG7-BLK-60-10S-FG', ['Finished Good Name']] = ['WR-PXG7-BLK-60-10S-V-FG']
         df5.loc[df5['Finished Good Name'] == 'WR-PXG8-CHR-50-10S-FG', ['Finished Good Name']] = ['WR-PXG8-CHR-50-10S-V-FG']
         #df.loc[df['Finished Good Name'] == 'A-SHAFT-ADAPTER-HYB-FG-ACCE', ['Finished Good Name']] = ['A-SHAFT-ADPTR-HYBLH-FG-ACCE']
 
@@ -656,7 +656,7 @@ async def Ferrule(
             df7 ['Shipment Nbr Count'] = 1
 
             #AGREGANDO SEGUNDO TIPWEIGHT
-            we = "T-TIPWEIGHT-4G"
+            we = "T-GEN8IRWGT-SIL-7G"
             qu = 1500
             dffiltro2 = df7.loc[df7["Max. Shipped Clubs"] == 1]
             qlineas2 = dffiltro2.head(qu).copy()
