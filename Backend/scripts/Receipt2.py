@@ -2444,7 +2444,9 @@ async def ValidationReceiptprevia(
             "WR-PXG6-56-CHR-25",
             "WR-PXG7-BLK-60-10S-V",
             "WR-PXG7-CHR-54-12BP-V",
-            "WR-PXG8-CHR-50-10S-V"
+            "WR-PXG8-CHR-50-10S-V",
+            "WR-PXG8-CHR-54-10S-V",
+            "G-TT-ICON-MID-BLK"
                     ]
 
         # Procesar cada grupo de columnas
